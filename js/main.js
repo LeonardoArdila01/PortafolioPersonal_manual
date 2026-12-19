@@ -53,21 +53,24 @@ formulario.addEventListener("submit", async function (evento) {
     mostrarEstado("Enviando mensaje...", "");
 
     try {
-        const respuesta = await fetch("https://formsubmit.co/ajax/leonardo_ardila@outlook.es", {
+        const respuesta = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
             },
             body: JSON.stringify({
-                nombre: nombre,
+                access_key: "c4691b12-41a1-4337-b387-244de34866c8",
+                name: nombre,
                 email: email,
-                asunto: asunto || "Contacto desde el portafolio",
-                mensaje: mensaje
+                subject: asunto || "Contacto desde el portafolio",
+                message: mensaje
             })
         });
 
-        if (!respuesta.ok) {
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.success) {
             throw new Error("No se pudo enviar el mensaje.");
         }
 
