@@ -134,3 +134,21 @@ botonMenu.addEventListener("click", function(){
 enlacesMenu.forEach(function (enlace){
     enlace.addEventListener("click", cerrarMenu);
 });
+
+// 8. Botón flotante "Volver arriba"
+
+const botonSubir = document.getElementById("boton-subir");
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        botonSubir.classList.add("visible")
+    } else {
+        botonSubir.classList.remove("visible");
+    }
+});
+
+botonSubir.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    })
+});
