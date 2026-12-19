@@ -220,12 +220,12 @@ section h2 {
     text-decoration: none;
 }
 
-#inicio a:last-of-type {
+#inicio a:not(:first-of-type) {
     border: 1px solid var(--color-acento);
     color: var(--color-acento);
 }
 
-#inicio a:last-of-type:hover {
+#inicio a:not(:first-of-type):hover {
     background-color: var(--color-acento);
     color: var(--color-fondo);
     text-decoration: none;
