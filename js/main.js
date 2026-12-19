@@ -103,3 +103,31 @@ botonTema.addEventListener("click", function () {
         localStorage.setItem("tema", "oscuro");
         }
 });
+
+// 7. Menú hamburguesa responsive para móvil
+
+const botonMenu = document.getElementById("boton-menu");
+const menuNavegacion = document.getElementById("menu-navegacion");
+const enlacesMenu = menuNavegacion.querySelectorAll("a");
+
+function cerrarMenu() {
+    menuNavegacion.classList.remove("abierto");
+    botonMenu.textContent = "☰";
+    botonMenu.setAttribute("aria-expanded", "false");
+}
+
+botonMenu.addEventListener("click", function(){
+    menuNavegacion.classList.toggle("abierto");
+    const estaAbierto = menuNavegacion.classList.contains("abierto");
+
+    if (estaAbierto) {
+        botonMenu.textContent = "X";
+        botonMenu.setAttribute("aria-expanded", "true");
+    } else {
+        cerrarMenu();
+    }
+});
+
+enlacesMenu.forEach(function (enlace){
+    enlace.addEventListener("click", cerrarMenu);
+});

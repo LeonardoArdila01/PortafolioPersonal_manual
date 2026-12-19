@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial.scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portafolio de José Leonardo Ardila Quintero, técnico de soporte en sistemas y estudiante de Ingeniería de Sistemas.">
     <title>Leonardo Ardila | Portafolio</title>
     <link rel="stylesheet" href="css/styles.css">
@@ -12,8 +12,8 @@
 
     <!-- ===== ENCABEZADO Y MENÚ-->
     <header>
-        <a href="#Inicio">Leonardo Ardila</a>
-        <nav>
+        <a href="#inicio">Leonardo Ardila</a>
+        <nav id="menu-navegacion">
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -24,7 +24,10 @@
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
-        <button id="boton-tema" type="button" aria-label="Cambiar tema">☀️ Modo claro</button>
+        <div class="acciones-header">
+            <button id="boton-tema" type="button" aria-label="Cambiar tema">☀️ Modo claro</button>
+            <button id="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
     </header>
 
     <!-- ======= CONTENIDO PRINCIPAL-->
@@ -51,7 +54,7 @@
                 Tengo conocimientos en programación con <strong>Python, C#, SQL y NoSQL</strong>, fundamentos de ingeniería de software, desarrollo Back-End y uso de herramientas de inteligencia artificial
                 para apoyar procesos de desarrollo.
             </p>
-            <P>
+            <p>
                 Me destaco por la resolución de problemas, la autonomía técnica, el aprendizaje continuo y la adaptación
                 a nuevos entornos tecnológicos
             </p>
@@ -71,7 +74,7 @@
             <article>
                 <h3>Técnico independiente en mantenimiento y soporte de 
                     computadores</h3>
-                <p>Trabajo independiente | Bucaramanaga, Santander</p>
+                <p>Trabajo independiente | Bucaramanga, Santander</p>
                 <p>Mayo 2023 - Actualidad</p>
                 <ul>
                     <li>Mantenimiento preventivo y correctivo de equipos de cómputo,
@@ -99,9 +102,9 @@
                 <p>Instituto Nacional Penitenciario y Carcelario(INPEC) | Bucaramanga</p>
                 <p>Mayo 2022 - Mayo 2023</p>
                 <ul>
-                    <il>Funciones de custodia y seguridad bajo protocolos institucionales, disciplina y cadena de mando.</il>
-                    <il>Participé en la proyección y adecuación de la nueva oficina de Atención al Ciudadano, iniciativa reconocida con felicitación del Director General del INPEC(30 de marzo de 2023).</il>
-                    <il>Calificación de conducta: Excelente.</il>
+                    <li>Funciones de custodia y seguridad bajo protocolos institucionales, disciplina y cadena de mando.</li>
+                    <li>Participé en la proyección y adecuación de la nueva oficina de Atención al Ciudadano, iniciativa reconocida con felicitación del Director General del INPEC(30 de marzo de 2023).</li>
+                    <li>Calificación de conducta: Excelente.</li>
                 </ul>
             </article>
          </section>
@@ -152,7 +155,14 @@
                 <li>Desarrollo Back-End</li>
             </ul>
 
-            <h3>Soprte técnico y virtualización</h3>
+            <h3>IA aplicada al desarrollo</h3>
+            <ul>
+                <li>Claude</li>
+                <li>ChatGPT</li>
+                <li>Gemini</li>
+            </ul>
+
+            <h3>Soporte técnico y virtualización</h3>
             <ul>
                 <li>Mantenimiento preventivo y correctivo</li>
                 <li>Diagnóstico de fallas</li>
@@ -163,11 +173,20 @@
 
             <h3>Herramientas</h3>
             <ul>
-                <li>Resolución de prolemas</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Jira</li>
+                <li>Notion</li>
+                <li>Microsoft Office</li>
+            </ul>
+
+            <h3>Habilidades profesionales</h3>
+            <ul>
+                <li>Resolución de problemas</li>
                 <li>Pensamiento analítico</li>
                 <li>Autonomía</li>
                 <li>Responsabilidad</li>
-                <li>Desciplina</li>
+                <li>Disciplina</li>
                 <li>Trabajo en equipo</li>
                 <li>Aprendizaje continuo</li>
             </ul>
@@ -209,11 +228,11 @@
             <form id="formulario-contacto" action="https://formsubmit.co/leonardo_ardila@outlook.es" method="post">
                 <div>
                     <label for="nombre">Nombre:</label>
-                    <input type="text" id="nombre" required placeholder="Tu nombre">
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
                 </div>
                 <div>
                     <label for="email">Correo electrónico:</label>
-                    <input type="email" name="email" required placeholder="tucorreo@ejemplo.com">
+                    <input type="email" name="email" id="email" required placeholder="tucorreo@ejemplo.com">
                 </div>
                 <div>
                     <label for="asunto">Asunto:</label>
@@ -231,7 +250,7 @@
 
     <!-- ==== PIE DE PÁGINA ====-->
      <footer>
-        <p>&copy: <span id="anio">2026</span> José Leonardo Ardila Quintero</p>
+        <p>&copy; <span id="anio">2026</span> José Leonardo Ardila Quintero</p>
      </footer>
 </body>
 </html>

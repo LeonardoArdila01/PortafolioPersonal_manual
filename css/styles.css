@@ -40,6 +40,29 @@ body.tema-claro header {
     border-color: var(--color-acento);
     color: var(--color-acento);
 }
+
+.acciones-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+#boton-menu {
+    display: none;
+    background-color: transparent;
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#boton-menu:hover {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+}
 /* =========================================
    2. RESET Y ESTILOS BASE
    ========================================= */
@@ -70,7 +93,7 @@ img {
 
 a {
     color: var(--color-acento);
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 a:hover {
@@ -187,8 +210,13 @@ section h2 {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+#inicio a:first-of-type {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
 #inicio a:first-of-type:hover {
-    background-color: var(--color-acento-suave);
+    background-color: var(--color-acento-hover);
     text-decoration: none;
 }
 
@@ -226,6 +254,14 @@ section h2 {
    7. TARJETAS (EXPERIENCIA, FORMACIÓN Y PROYECTOS)
    ========================================= */
 
+article {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
 article h3,
 article h4 {
     font-size: 1.15rem;
@@ -247,6 +283,11 @@ article ul {
 
 article li {
     margin-bottom: 0.35rem;
+}
+
+#formacion h3 {
+    margin: 1.75rem 0 1rem;
+    font-size: 1.2rem;
 }
 
 #formacion > ul {
@@ -370,20 +411,37 @@ form button:disabled {
 footer {
     text-align: center;
     padding: 2rem 1.5rem;
-    color: var(---color-texto-suave);
+    color: var(--color-texto-suave);
     font-size: 0.9rem;
 }
 
 @media (max-width: 768px) {
     header {
-        flex-direction: column;
-        gap: 0.75rem;
+        flex-wrap: wrap;
         padding: 1rem;
     }
 
-    nav ul{
-        justify-content: center;
-        gap: 0.9rem;
+    #boton-menu {
+        display: inline-block;
+    }
+
+    #menu-navegacion {
+        display: none;
+        width: 100%;
+        order: 3;
+    }
+
+    #menu-navegacion.abierto {
+        display: block;
+    }
+
+    #menu-navegacion ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 0.85rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--color-borde);
     }
 
     #inicio h1 {
