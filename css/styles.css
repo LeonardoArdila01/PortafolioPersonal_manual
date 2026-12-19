@@ -11,7 +11,35 @@
     --color-borde: #334155; 
     --fuente-principal: 'Segoe UI', system-ui, -apple-system, sans-serif; 
 }
+body.tema-claro{
+    --color-fondo: #f8fafc;
+    --color-superficie: #ffffff;
+    --color-texto: #0f172a;
+    --color-texto-suave: #475569;
+    --color-acento: #0284c7;
+    --color-acento-hover: #0369a1;
+    --color-borde: #cbd5e1;
+}
 
+body.tema-claro header {
+    background-color: rgba(248, 250, 252, 0.92);
+}
+
+#boton-tema {
+    background-color: transparent;
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+#boton-tema:hover {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+}
 /* =========================================
    2. RESET Y ESTILOS BASE
    ========================================= */
@@ -358,4 +386,16 @@ footer {
     }
 }
 
+#estado-formulario {
+    font-size: 0.95rem;
+    font-weight: 500;
+    min-height: 1.4rem;
+}
 
+#estado-formulario.exito {
+    color: #4ade80;
+}
+
+#estado-formulario.error {
+    color: #f87171;
+}

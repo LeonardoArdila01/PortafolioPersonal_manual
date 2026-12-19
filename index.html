@@ -6,6 +6,7 @@
     <meta name="description" content="Portafolio de José Leonardo Ardila Quintero, técnico de soporte en sistemas y estudiante de Ingeniería de Sistemas.">
     <title>Leonardo Ardila | Portafolio</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
 
@@ -23,6 +24,7 @@
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
+        <button id="boton-tema" type="button" aria-label="Cambiar tema">☀️ Modo claro</button>
     </header>
 
     <!-- ======= CONTENIDO PRINCIPAL-->
@@ -193,7 +195,7 @@
                 <li>LinkedIn: <a href="https://linkedin.com/in/jose-leonardo-ardila-quintero-ti" target="_blank" rel="noopener noreferrer"> jose-leonardo-ardila-quintero-ti</a></li>
                 <li>GitHub: <a href="https://github.com/LeonardoArdila01" target="_blank" rel="noopener noreferrer">LeonardoArdila01</a></li>
             </ul>
-            <form action="#" method="post">
+            <form id="formulario-contacto" action="#" method="post">
                 <div>
                     <label for="nombre">Nombre:</label>
                     <input type="text" id="nombre" required placeholder="Tu nombre">
@@ -211,13 +213,14 @@
                     <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe tu mensaje aquí..."></textarea>
                 </div>
                 <button type="submit">Enviar mensaje</button>
+                <p id="estado-formulario" aria-live="polite"></p>
             </form>
         </section>
     </main>
 
     <!-- ==== PIE DE PÁGINA ====-->
      <footer>
-        <p>&copy: 2026 José Leonardo Ardila Quintero</p>
+        <p>&copy: <span id="anio">2026</span> José Leonardo Ardila Quintero</p>
      </footer>
 </body>
 </html>
