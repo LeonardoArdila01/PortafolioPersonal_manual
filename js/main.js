@@ -11,38 +11,74 @@ const elementoAnio = document.getElementById("anio");
 // 4. Cambiar el texto de ese elemento por el año actual
 elementoAnio.textContent = anioActual;
 
-// 5. Manejo del formulario de contacto
-
+// 5. Manejo del formulario de contacto (envío real con FormSubmit y fetch)
 const formulario = document.getElementById("formulario-contacto");
 const inputNombre = document.getElementById("nombre");
+const inputEmail = document.getElementById("email");
+const inputAsunto = document.getElementById("asunto");
+const inputMensaje = document.getElementById("mensaje");
+const botonEnviar = formulario.querySelector("button[type='submit']");
 const estadoFormulario = document.getElementById("estado-formulario");
 
-formulario.addEventListener("submit", function (evento) {
-    // Evita que la páina se recargue al enviar
+function mostrarEstado(mensaje, tipo) {
+    estadoFormulario.textContent = mensaje;
+    estadoFormulario.classList.remove("exito", "error");
+    if (tipo) {
+        estadoFormulario.classList.add(tipo);
+    }
+}
+
+formulario.addEventListener("submit", async function (evento) {
+    // Evita que la página se recargue al enviar
     evento.preventDefault();
 
     // Leer lo que escribió el usuario y quitar espacios al inicio/final
     const nombre = inputNombre.value.trim();
+    const email = inputEmail.value.trim();
+    const asunto = inputAsunto.value.trim();
+    const mensaje = inputMensaje.value.trim();
 
     if (nombre === "") {
-        estadoFormulario.textContent = "Por favor, escribe tu nombre.";
-        estadoFormulario.classList.remove("exito");
-        estadoFormulario.classList.add("error");
+        mostrarEstado("Por favor, escribe tu nombre.", "error");
         return;
     }
+
     if (/\d/.test(nombre)) {
-        estadoFormulario.textContent = "El nombre no puede contener números.";
-        estadoFormulario.classList.remove("exito");
-        estadoFormulario.classList.add("error");
+        mostrarEstado("El nombre no puede contener números.", "error");
         return;
     }
 
-    estadoFormulario.textContent = `¡Gracias, ${nombre}! Tu mensaje fue recibido (simulación local).`;
-    estadoFormulario.classList.remove("error");
-    estadoFormulario.classList.add("exito");
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Enviando...";
+    mostrarEstado("Enviando mensaje...", "");
 
-    // Limpiar los campos del formulario
-    formulario.reset();
+    try {
+        const respuesta = await fetch("https://formsubmit.co/ajax/leonardo_ardila@outlook.es", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                nombre: nombre,
+                email: email,
+                asunto: asunto || "Contacto desde el portafolio",
+                mensaje: mensaje
+            })
+        });
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo enviar el mensaje.");
+        }
+
+        mostrarEstado(`¡Gracias, ${nombre}! Tu mensaje fue enviado correctamente.`, "exito");
+        formulario.reset();
+    } catch (error) {
+        mostrarEstado("Hubo un problema al enviar. Intenta de nuevo o escríbeme por correo.", "error");
+    } finally {
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = "Enviar mensaje";
+    }
 });
 
 // 6. Botón de Modo Claro / Modo Oscuro con memoria (localStorage)

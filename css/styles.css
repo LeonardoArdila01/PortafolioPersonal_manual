@@ -358,6 +358,11 @@ form button:hover {
     background-color: var(--color-acento-hover);
 }
 
+form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* =========================================
    10. PIE DE PÁGINA Y DISEÑO RESPONSIVE
    ========================================= */
