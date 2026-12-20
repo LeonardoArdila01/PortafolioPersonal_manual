@@ -151,4 +151,105 @@ botonSubir.addEventListener("click", function() {
         top: 0,
         behavior: "smooth"
     })
+}); 
+
+// 9. Carrusel de capturas de MesaOps (automático + pausa al usar las felchas)
+const vistasMesaOps = [
+    {
+        src: "img/mesaops-inicio.png",
+        alt: "MesaOps - Portada",
+        titulo: "1 / 6 · Portada de MesaOps"
+    },
+    {
+        src: "img/mesaops-login.png",
+        alt: "MesaOps - Inicio de sesión",
+        titulo: "2 / 6 · Inicio de sesión"
+    },
+    {
+        src: "img/mesaops-dashboard.png",
+        alt: "MesaOps - Mesa de Tickets",
+        titulo: "3 / 6 · Mesa de Tickets"
+    },
+    {
+        src: "img/mesaops-equipo.png",
+        alt: "MesaOps - Empresa y Roles del Equipo",
+        titulo: "4 / 6 · Empresa y Roles del Equipo"
+    },
+    {
+        src: "img/mesaops-admin.png",
+        alt: "MesaOps - Panel de Administración",
+        titulo: "5 / 6 · Panel de Administración"
+    },
+    {
+        src: "img/mesaops-perfil.png",
+        alt: "MesaOps - Mi Perfil y Seguridad",
+        titulo: "6 / 6 · Mi Perfil y Seguridad"
+    }
+];
+
+let indiceActual = 0;
+let intervaloCarrusel = null;
+let estaPausado = false;
+
+const carruselMesaOps = document.getElementById("carrusel-mesaops");
+const carruselImagen = document.getElementById("carrusel-imagen");
+const carruselTitulo = document.getElementById("carrusel-titulo");
+const botonAnterior = document.getElementById("carrusel-anterior");
+const botonSiguiente = document.getElementById("carrusel-siguiente");
+
+function actualizarCarrusel() {
+    const vista = vistasMesaOps [indiceActual];
+    carruselImagen.src = vista.src;
+    carruselImagen.alt = vista.alt;
+    carruselTitulo.textContent = vista.titulo;
+}
+
+function siguienteImagen() {
+    indiceActual = indiceActual + 1;
+    if (indiceActual >= vistasMesaOps.length) {
+        indiceActual = 0;
+    }
+    actualizarCarrusel();
+}
+
+function anteriorImagen () {
+    indiceActual = indiceActual - 1;
+    if (indiceActual < 0) {
+        indiceActual = vistasMesaOps.length -1;
+    }
+    actualizarCarrusel();
+}
+
+function iniciarCarruselAutomatico() {
+    if (intervaloCarrusel !== null) {
+        return;
+    }
+    intervaloCarrusel = setInterval(siguienteImagen, 4000);
+    estaPausado = false;
+}
+
+function pausarCarruselAutomatico() {
+    clearInterval(intervaloCarrusel);
+    intervaloCarrusel = null;
+    estaPausado = true;
+}
+
+botonSiguiente.addEventListener("click", function () {
+    pausarCarruselAutomatico();
+    siguienteImagen();
 });
+
+botonAnterior.addEventListener("click", function(){
+    pausarCarruselAutomatico();
+    anteriorImagen();
+});
+
+// Reanuda el carrusel automático al hacer clic fuera de él
+document.addEventListener("click", function (evento){
+    if (estaPausado && !carruselMesaOps.contains(evento.target)){
+        iniciarCarruselAutomatico();
+    }
+});
+
+//Arranca el carrusel automático al cargar la página
+iniciarCarruselAutomatico();

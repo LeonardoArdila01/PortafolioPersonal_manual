@@ -279,6 +279,10 @@ article:hover {
     margin-bottom: 0;
 }
 
+.proyecto-destacado {
+    grid-column: 1 / -1;
+}
+
 article h3,
 article h4 {
     font-size: 1.15rem;
@@ -513,4 +517,62 @@ footer {
 
 #boton-subir:hover {
     background-color: var(--color-acento-hover);
+}
+
+/* =========================================
+   12. CARRUSEL DE PROYECTO
+   ========================================= */
+.carrusel {
+    position: relative;
+    margin: 1rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-fondo);
+}
+
+.carrusel img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.carrusel-btn {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background-color: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.carrusel-btn:hover {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+.carrusel-btn-izq {
+    left: 0.6rem;
+}
+
+.carrusel-btn-der {
+    right: 0.6rem;
+}
+
+.carrusel-titulo {
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+    border-top: 1px solid var(--color-borde);
+    margin: 0;
 }
