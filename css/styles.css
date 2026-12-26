@@ -576,3 +576,27 @@ footer {
     border-top: 1px solid var(--color-borde);
     margin: 0;
 }
+
+/* =========================================
+   13. REPOSITORIOS DE GITHUB (API)
+   ========================================= */
+
+#proyectos > h3 {
+    margin: 2rem 0 1rem;
+    font-size: 1.2rem;
+    color: var(--color-texto);
+}
+
+.estado-repos {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+}
+
+.repo-lenguaje {
+    display: inline-block;
+    margin-top: 0.6rem;
+    margin-right: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-acento);
+    font-weight: 500;
+}

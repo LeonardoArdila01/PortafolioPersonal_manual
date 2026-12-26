@@ -253,3 +253,62 @@ document.addEventListener("click", function (evento){
 
 //Arranca el carrusel automático al cargar la página
 iniciarCarruselAutomatico();
+
+// 10. Consumir la API pública de GitHub para mostrar repositorios reales
+const contenedorRepos = document.getElementById("lista-repos");
+
+async function cargarRepositorios() {
+    try {
+        const respuesta = await fetch("https://api.github.com/users/LeonardoArdila01/repos?sort=updated&per_page=6");
+
+        if (!respuesta.ok) {
+            throw new Error ("No se pudo conectar con GitHub.");
+        }
+
+        const repositorios = await respuesta.json();
+        const propios = repositorios.filter(function (repo) {
+            return !repo.fork;
+        }).slice(0, 4);
+
+        contenedorRepos.innerHTML = "";
+        
+        if (propios.length === 0) {
+            contenedorRepos.innerHTML = "<p class='estado-repos'>Aún no hay repositorios públicos para mostrar.</p>";
+            return;
+        }
+
+        propios.forEach(function (repo) {
+            const tarjeta = document.createElement("article");
+
+            const titulo = document.createElement("h4");
+            titulo.textContent = repo.name;
+
+            const descripcion = document.createElement("p");
+            descripcion.textContent = repo.description || "Proyecto publicado en GitHub";
+
+            const info = document.createElement("p");
+            const lenguaje = document.createElement("span");
+            lenguaje.classList.add("repo-lenguaje");
+            lenguaje.textContent = repo.language ? `Lenguaje: ${repo.language}` : "Repositorio";
+
+            const enlace = document.createElement("a");
+            enlace.href = repo.html_url;
+            enlace.target = "_blank";
+            enlace.rel = "noopener noreferrer";
+            enlace.textContent = "Ver código ->";
+
+            info.appendChild(lenguaje);
+            info.appendChild(enlace);
+
+            tarjeta.appendChild(titulo);
+            tarjeta.appendChild(descripcion);
+            tarjeta.appendChild(info);
+
+            contenedorRepos.appendChild(tarjeta);
+        });
+    } catch (error) {
+        contenedorRepos.innerHTML = "<p class='estado-repos'>No se pudieron cargar los repostorios en este momento.</p>";
+    }
+}
+
+cargarRepositorios();
